@@ -1,0 +1,10 @@
+{
+  "name": "pricetag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Price in your currency, get paid in any Solana token. Solana Pay checkout links with live CoinGecko pricing and a cash-out liquidity check.",
+  "license": "MIT",
+  "author": "Berry Creative LLC",
+  "type": "module",
+  "scripts": { "test": "node --test", "start": "python3 -m http.server -d docs 8000" }
+}

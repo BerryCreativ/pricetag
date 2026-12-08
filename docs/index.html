@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricetag: price in your currency, get paid in any Solana token</title>
+<meta name="description" content="A free Solana Pay checkout link. Set a price in your own currency; customers pay with SOL, USDC, USDT, JitoSOL, JUP or BONK at the live rate, and tokens too thin to convert are hidden. Data from CoinGecko API.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./" class="brand">Pricetag</a><span class="tag">Price in your currency. Get paid in any Solana token.</span></header>
+<main id="app"></main>
+<footer>
+  <p class="attr">Prices and pool data from <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> <img src="brand/CG-Lockup-2.svg" alt="CoinGecko" height="20"> and <a href="https://www.geckoterminal.com/solana/pools" target="_blank" rel="noopener">GeckoTerminal</a>. Payments use <a href="https://docs.solanapay.com/" target="_blank" rel="noopener">Solana Pay</a>.</p>
+  <p>Built by Berry Creative LLC. Open source: <a href="https://github.com/BerryCreativ/pricetag">github.com/BerryCreativ/pricetag</a>. Pricetag never holds funds or asks you to connect a wallet: the customer's wallet sends the payment straight to the merchant.</p>
+</footer>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
