@@ -10,6 +10,12 @@ Before it shows a token, Pricetag checks whether you could actually turn that pa
 
 ![Demo checkout](docs/img/checkout.png)
 
+![Merchant setup page](docs/img/setup.png)
+
+![Paying with JUP](docs/img/pay.png)
+
+![Large sale with thin tokens switched off](docs/img/large-sale.png)
+
 ## Who it's for
 
 A coffee roaster in Lagos pricing in naira, a freelancer in Manila sending an invoice in pesos, a market stall in Berlin with a printed QR code. They think in their own currency and want dollars at the end of the day. Their customers hold whatever they hold. Pricetag does the conversion maths and the safety check so neither side needs to.
@@ -19,7 +25,7 @@ A coffee roaster in Lagos pricing in naira, a freelancer in Manila sending an in
 1. **Merchant makes a link.** The setup page turns the price, currency, accepted tokens and cash-out limit into a URL. Everything lives in the link's `#` fragment: no server, no account, nothing stored.
 2. **Customer opens it.** The page pulls live rates and shows one amount per token, rounded **up** to the token's decimals so the merchant is never short.
 3. **Cash-out check.** For each non-stablecoin, the page finds the deepest pool whose other side is USDC, USDT or SOL (for SOL, only USDC or USDT), which skips "spoof" pools that pair a token with something worthless. It estimates the cost of selling this payment there with the constant-product formula, cost = V / (D + V) where D is half the pool's USD reserve. Pool fees are not included.
-4. **Pay.** Picking a token creates a [Solana Pay transfer request](https://docs.solanapay.com/spec) with a fresh random `reference` key, shown as a QR code and an "Open in wallet" link. The quote holds for 10 minutes.
+4. **Pay.** Picking a token creates a [Solana Pay transfer request](https://github.com/solana-foundation/solana-pay/blob/main/typescript/packages/solana-pay/spec/SPEC.md) with a fresh random `reference` key, shown as a QR code and an "Open in wallet" link. The quote holds for 10 minutes.
 5. **Confirm.** Every 4 seconds the page asks a Solana RPC node for transactions that include the reference key (`getSignaturesForAddress`), loads the match with `getTransaction` (jsonParsed), and checks the merchant's SOL or token balance went up by at least the amount. Then it shows "Paid" with a Solscan link.
 
 Pricetag never holds funds, never sees a private key and never asks anyone to connect a wallet.
@@ -51,6 +57,8 @@ npm start                     # serves docs/ at http://localhost:8000 (python3 -
 # open http://localhost:8000/#demo for the demo checkout
 node scripts/check-payment.mjs <reference> <recipient> <amount-raw> [mint] [rpc]
 ```
+
+`.env.example` lists the one optional setting, `SOLANA_RPC_URL`, for the command-line payment check. The web app needs no key or `.env` file.
 
 The public Solana RPC rate-limits busy pages. A merchant can paste their own RPC URL when making the link (for example a free Helius endpoint); it rides along in the link.
 

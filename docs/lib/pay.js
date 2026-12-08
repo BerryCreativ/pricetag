@@ -1,4 +1,4 @@
-// Solana Pay transfer requests (https://docs.solanapay.com/spec) and amount math.
+// Solana Pay transfer requests (https://github.com/solana-foundation/solana-pay/blob/main/typescript/packages/solana-pay/spec/SPEC.md) and amount math.
 import { isAddress } from "./base58.js";
 
 // Exact decimal string for a raw integer amount (BigInt) with `decimals` places, no exponent, no trailing zeros.
